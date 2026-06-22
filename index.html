@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhang — Photography Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS RESET & VARIABLES
+       ============================================ */
+    :root {
+      --bg: #080808;
+      --bg-light: #111111;
+      --text: #e8e4e1;
+      --text-dim: #7a7673;
+      --text-subtle: #4a4643;
+      --accent: #b8936b;
+      --accent-dim: rgba(184, 147, 107, 0.15);
+      --radius: 2px;
+      --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      --font-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --max-width: 1440px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* ============================================
+       LOADING SCREEN
+       ============================================ */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s var(--transition-smooth), visibility 0.6s;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-line {
+      width: 60px;
+      height: 1px;
+      background: var(--text-dim);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--text);
+      animation: loaderSlide 1.2s var(--transition-smooth) forwards;
+    }
+
+    @keyframes loaderSlide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -5%;
+      background-image: url('images/5284a527d631ca22e1c3bc37af574b77.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      animation: kenBurns 20s var(--transition-smooth) infinite alternate;
+      will-change: transform;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,0.25) 0%,
+        rgba(8,8,8,0.1) 40%,
+        rgba(8,8,8,0.5) 80%,
+        rgba(8,8,8,0.9) 100%
+      );
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 2rem;
+      max-width: 800px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--transition-smooth) 0.8s forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s var(--transition-smooth) 1.1s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s var(--transition-smooth) 1.6s forwards;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-dim), transparent);
+      margin: 0 auto;
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ============================================
+       SHARED SECTION STYLES
+       ============================================ */
+    .section {
+      padding: 8rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    /* ============================================
+       GALLERY — MASONRY GRID
+       ============================================ */
+    .gallery-section {
+      padding: 6rem 1.5rem 10rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+    }
+
+    .gallery-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 1.25rem;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        columns: 2;
+        column-gap: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        columns: 1;
+        column-gap: 0;
+      }
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
+    }
+
+    .gallery-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.7s var(--transition-smooth);
+      filter: brightness(0.95);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(1);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.1) 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s var(--transition-smooth);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      transform: translateY(8px);
+      transition: transform 0.4s var(--transition-smooth) 0.05s;
+    }
+
+    .gallery-item:hover .gallery-item-title {
+      transform: translateY(0);
+    }
+
+    /* Varied aspect ratios for masonry rhythm */
+    .gi-tall {
+      /* naturally taller images get more space */
+    }
+
+    /* ============================================
+       INTERLUDE SECTIONS
+       ============================================ */
+    .interlude {
+      position: relative;
+      width: 100%;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .interlude-visual {
+      padding: 0;
+    }
+
+    .interlude-visual .interlude-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.05);
+      transition: transform 1.5s var(--transition-smooth);
+    }
+
+    .interlude-visual.visible .interlude-bg {
+      transform: scale(1);
+    }
+
+    .interlude-visual .interlude-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8,8,8,0.55);
+    }
+
+    .interlude-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s var(--transition-smooth) 0.3s, transform 1s var(--transition-smooth) 0.3s;
+    }
+
+    .interlude.visible .interlude-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .interlude-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .interlude-text-cn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-top: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .interlude-minimal {
+      background: var(--bg);
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .interlude-minimal .interlude-text {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--text-dim);
+    }
+
+    /* ============================================
+       LIGHTBOX
+       ============================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--transition-smooth), visibility 0.4s;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-img-container {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      opacity: 0;
+      transition: transform 0.5s var(--transition-spring), opacity 0.4s var(--transition-smooth);
+    }
+
+    .lightbox.open img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1002;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-weight: 300;
+    }
+
+    .lightbox-close:hover {
+      color: var(--text);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1002;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+    }
+
+    .lightbox-nav:hover {
+      color: var(--text);
+    }
+
+    .lightbox-nav.prev { left: 1rem; }
+    .lightbox-nav.next { right: 1rem; }
+
+    @media (max-width: 640px) {
+      .lightbox-nav { font-size: 1.5rem; width: 40px; height: 40px; }
+      .lightbox-nav.prev { left: 0.25rem; }
+      .lightbox-nav.next { right: 0.25rem; }
+    }
+
+    .lightbox-counter {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--text-subtle);
+      z-index: 1002;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tag {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      margin-top: 3rem;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 300;
+      color: var(--text-subtle);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================
+       RESPONSIVE ADJUSTMENTS
+       ============================================ */
+    @media (max-width: 768px) {
+      .section {
+        padding: 5rem 1.25rem;
+      }
+      .gallery-section {
+        padding: 4rem 0.75rem 7rem;
+      }
+      .hero-content {
+        padding: 0 1.5rem;
+      }
+      .interlude {
+        min-height: 50vh;
+      }
+      .footer {
+        padding: 4rem 1.5rem 3rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-bg {
+        animation: kenBurnsMobile 12s var(--transition-smooth) infinite alternate;
+      }
+      @keyframes kenBurnsMobile {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.04); }
+      }
+    }
+
+    /* ============================================
+       ACCESSIBILITY
+       ============================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fafaf8;
+        --bg-light: #f0efed;
+        --text: #1a1a1a;
+        --text-dim: #6b6b6b;
+        --text-subtle: #999;
+      }
+      .lightbox { background: rgba(255,255,255,0.96); }
+      .hero-bg::after {
+        background: linear-gradient(to bottom, rgba(250,250,248,0.2), rgba(250,250,248,0.05), rgba(250,250,248,0.5), rgba(250,250,248,0.85));
+      }
+      .gallery-item-overlay {
+        background: linear-gradient(to top, rgba(250,250,248,0.85), rgba(250,250,248,0.1), transparent);
+      }
+      .interlude-visual .interlude-bg::after {
+        background: rgba(250,250,248,0.55);
+      }
+      .footer { border-top-color: rgba(0,0,0,0.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="hero-name">Zhang</h1>
+      <p class="hero-tagline">Every frame holds a story the eye forgets to tell.</p>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY I
+       ============================================ -->
+  <section class="gallery-section" id="gallery-1" data-reveal>
+    <div class="section-header">
+      <p class="section-label">Selected Works</p>
+      <h2 class="section-title">The Silence Between</h2>
+    </div>
+    <div class="gallery-grid" id="grid-1">
+      <div class="gallery-item" data-index="0">
+        <img src="images/04c503d5da08a13ab8deb4bdea47ec28.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">First Light on Quiet Waters</span>
+        </div>
+      </div>
+      <div class="gallery-item gi-tall" data-index="1">
+        <img src="images/06439a0f1c7699c6743b685fd46093a2.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Between Two Breaths</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="2">
+        <img src="images/1d5ff1a36e16dd57f7cc4ad5d5b43e94.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Echoes in Stillness</span>
+        </div>
+      </div>
+      <div class="gallery-item gi-tall" data-index="3">
+        <img src="images/36b78d191c2d684b28972ab3c4ea06e3.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">A Single Unspoken Note</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="4">
+        <img src="images/5e8632deb57aa3652f6d0acac2ed1aba.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Where Shadows Gather</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="5">
+        <img src="images/5577323950aadc73e2b84f855d6e29ba.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">The Weight of Light</span>
+        </div>
+      </div>
+      <div class="gallery-item gi-tall" data-index="6">
+        <img src="images/603cbad14fc46caec6f579392e5ed3ee.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Memory, Unframed</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="7">
+        <img src="images/7dbd8fdf59569b278414c9c4d3e67b58.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Fading Horizons</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INTERLUDE I — Visual
+       ============================================ -->
+  <section class="interlude interlude-visual" data-reveal>
+    <div class="interlude-bg" style="background-image: url('images/238c63ac2d3549440e241760540a5ed0.jpg');" aria-hidden="true"></div>
+    <div class="interlude-content">
+      <p class="interlude-text">What you see is not what is there — it is what you bring.</p>
+      <p class="interlude-text-cn">你看见的，并非眼前之物，而是你带来的一切。</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY II
+       ============================================ -->
+  <section class="gallery-section" id="gallery-2" data-reveal>
+    <div class="section-header">
+      <p class="section-label">Continued</p>
+      <h2 class="section-title">Fragments of Being</h2>
+    </div>
+    <div class="gallery-grid" id="grid-2">
+      <div class="gallery-item gi-tall" data-index="8">
+        <img src="images/7f0e2440a5283f03617f3bf90b07dd0f.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">The Space We Leave Behind</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="9">
+        <img src="images/7f883fdcdf190031c8a6e130e80d41af.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Soft Edges of Evening</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="10">
+        <img src="images/8a481eb5f2d6c9a2dcd1c171fae9b4f0.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Wanderer's Long Shadow</span>
+        </div>
+      </div>
+      <div class="gallery-item gi-tall" data-index="11">
+        <img src="images/8e1a85b3bdfa47b57d3469a2d7db53a3.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Before the Words Came</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="12">
+        <img src="images/a3ce92fb73ef2165726d539ce6a65980.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Dust and Distance</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="13">
+        <img src="images/b8dcb45e73d6732a8d7a8e54aca9462e.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">An Unfinished Sentence</span>
+        </div>
+      </div>
+      <div class="gallery-item gi-tall" data-index="14">
+        <img src="images/5284a527d631ca22e1c3bc37af574b77.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">Where I Began Again</span>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="15">
+        <img src="images/1d5ff1a36e16dd57f7cc4ad5d5b43e94.jpg" alt="Photography by Zhang" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-title">The Color of Solitude</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INTERLUDE II — Minimal
+       ============================================ -->
+  <section class="interlude interlude-minimal" data-reveal>
+    <div class="interlude-content">
+      <p class="interlude-text">Photography is the art of learning to see — not with the eyes, but with the soul.</p>
+      <p class="interlude-text-cn">摄影，是学会用灵魂去看，而非用双眼。</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer section" data-reveal>
+    <p class="footer-name">Zhang</p>
+    <p class="footer-tag">Photography &amp; Visual Storytelling</p>
+    <p class="footer-copy">&copy; 2026 Zhang. All rights reserved.</p>
+  </footer>
+
+  <!-- ============================================
+       LIGHTBOX
+       ============================================ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" id="lb-close" aria-label="Close">&times;</button>
+    <button class="lightbox-nav prev" id="lb-prev" aria-label="Previous image">&larr;</button>
+    <button class="lightbox-nav next" id="lb-next" aria-label="Next image">&rarr;</button>
+    <div class="lightbox-img-container">
+      <img src="" alt="" id="lb-img">
+    </div>
+    <div class="lightbox-counter" id="lb-counter"></div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ============================================
+      // LOADING SCREEN
+      // ============================================
+      const loader = document.getElementById('loader');
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          loader.classList.add('hidden');
+        }, 600);
+      });
+      // Fallback: hide loader after 3 seconds max
+      setTimeout(function() {
+        loader.classList.add('hidden');
+      }, 3000);
+
+      // ============================================
+      // SCROLL REVEAL — Intersection Observer
+      // ============================================
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      const sectionObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(function(el) { sectionObserver.observe(el); });
+
+      // Gallery items staggered reveal
+      const itemObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry, i) {
+          if (entry.isIntersecting) {
+            var items = entry.target.parentElement.querySelectorAll('.gallery-item:not(.revealed)');
+            items.forEach(function(item, idx) {
+              setTimeout(function() {
+                item.classList.add('revealed');
+              }, idx * 80);
+            });
+            itemObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      document.querySelectorAll('.gallery-grid').forEach(function(grid) {
+        itemObserver.observe(grid);
+      });
+
+      // ============================================
+      // PARALLAX SCROLL ON HERO
+      // ============================================
+      var heroBg = document.querySelector('.hero-bg');
+      var ticking = false;
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            var scrollY = window.pageYOffset;
+            var heroHeight = window.innerHeight;
+            if (scrollY <= heroHeight) {
+              var parallax = scrollY * 0.35;
+              heroBg.style.transform = 'translateY(' + parallax + 'px)';
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      // ============================================
+      // LIGHTBOX
+      // ============================================
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCounter = document.getElementById('lb-counter');
+      var lbClose = document.getElementById('lb-close');
+      var lbPrev = document.getElementById('lb-prev');
+      var lbNext = document.getElementById('lb-next');
+      var allGalleryItems = [];
+      var currentIndex = 0;
+      var isOpen = false;
+
+      function collectGalleryItems() {
+        allGalleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      }
+      collectGalleryItems();
+
+      function openLightbox(index) {
+        if (index < 0 || index >= allGalleryItems.length) return;
+        currentIndex = index;
+        var item = allGalleryItems[currentIndex];
+        var img = item.querySelector('img');
+        var title = item.querySelector('.gallery-item-title');
+        lbImg.src = img.src;
+        lbImg.alt = title ? title.textContent : img.alt;
+        lbCounter.textContent = (currentIndex + 1) + ' / ' + allGalleryItems.length;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        isOpen = true;
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        isOpen = false;
+        // Small delay before clearing src to allow transition
+        setTimeout(function() {
+          if (!isOpen) lbImg.src = '';
+        }, 400);
+      }
+
+      function navigateLightbox(dir) {
+        if (!isOpen) return;
+        var newIndex = currentIndex + dir;
+        if (newIndex < 0) newIndex = allGalleryItems.length - 1;
+        if (newIndex >= allGalleryItems.length) newIndex = 0;
+        openLightbox(newIndex);
+      }
+
+      // Click handlers on gallery items
+      allGalleryItems.forEach(function(item, idx) {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          openLightbox(idx);
+        });
+      });
+
+      // Lightbox controls
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', function() { navigateLightbox(-1); });
+      lbNext.addEventListener('click', function() { navigateLightbox(1); });
+
+      // Click outside image to close
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (!isOpen) return;
+        switch(e.key) {
+          case 'Escape': closeLightbox(); break;
+          case 'ArrowLeft': navigateLightbox(-1); break;
+          case 'ArrowRight': navigateLightbox(1); break;
+        }
+      });
+
+      // Touch swipe support for lightbox
+      var touchStartX = 0;
+      var touchEndX = 0;
+      lightbox.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        var diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 60) {
+          navigateLightbox(diff > 0 ? 1 : -1);
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
